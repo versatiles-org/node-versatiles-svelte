@@ -39,14 +39,14 @@
   },
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "svelte": "./dist/index.js"
+      "types": "./dist/types/index.d.ts",
+      "svelte": "./dist/src/index.js"
     }
   },
   "files": [
     "dist",
     "!dist/**/*.spec.*",
-    "!dist/maplibre-gl-worker.d.ts",
+    "!dist/types/maplibre-gl-worker.d.ts",
     "!dist/**/__mocks__/*",
     "!dist/**/*.test.*",
     "!dist/BBoxMap/data/*",
@@ -86,8 +86,8 @@
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
-  "svelte": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "svelte": "./dist/src/index.js",
+  "types": "./dist/types/index.d.ts",
   "type": "module",
   "dependencies": {
     "@versatiles/style": "^9.3.1",

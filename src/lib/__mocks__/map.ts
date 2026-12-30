@@ -12,10 +12,10 @@ export class MockMap {
 
 	constructor() {}
 	getCanvasContainer = vi.fn(() => mockedCanvas);
-	addSource = vi.fn();
-	removeSource = vi.fn();
+	addSource: Mock = vi.fn();
+	removeSource: Mock = vi.fn();
 	getSource = vi.fn(() => ({ setData: vi.fn() }) as unknown) as Mock<MaplibreMap['getSource']>;
-	addLayer = vi.fn();
+	addLayer: Mock = vi.fn();
 	on = vi.fn((event: string, ...rest: unknown[]) => this.events.push({ event, callback: rest.pop() as Callback }));
 	once = vi.fn((event: string, ...rest: unknown[]) => this.events.push({ event, callback: rest.pop() as Callback }));
 	off = vi.fn(
@@ -28,13 +28,13 @@ export class MockMap {
 	setCenter = vi.fn((center: maplibre.LngLat) => (this.center = center));
 	getCenter = vi.fn(() => this.center);
 	queryRenderedFeatures = vi.fn(() => [{ properties: {} }]) as Mock<MaplibreMap['queryRenderedFeatures']>;
-	setPaintProperty = vi.fn();
-	setLayoutProperty = vi.fn();
-	removeLayer = vi.fn();
-	hasImage = vi.fn();
-	removeImage = vi.fn();
-	getImage = vi.fn();
-	addImage = vi.fn();
+	setPaintProperty: Mock = vi.fn();
+	setLayoutProperty: Mock = vi.fn();
+	removeLayer: Mock = vi.fn();
+	hasImage: Mock = vi.fn();
+	removeImage: Mock = vi.fn();
+	getImage: Mock = vi.fn();
+	addImage: Mock = vi.fn();
 	project = vi.fn((lnglat: maplibre.LngLatLike) => {
 		const c = LngLat.convert(lnglat);
 		return new Point(c.lng, Math.sin(c.lat / 1000) * 1000);
@@ -48,8 +48,8 @@ export class MockMap {
 		);
 		return bounds;
 	});
-	fitBounds = vi.fn();
-	setStyle = vi.fn();
+	fitBounds: Mock = vi.fn();
+	setStyle: Mock = vi.fn();
 	isStyleLoaded = vi.fn(() => true);
 }
 
