@@ -7,12 +7,17 @@ import type { BrowserContext, Page } from 'playwright';
 const path = resolve(import.meta.dirname, '../screenshots');
 mkdirSync(path, { recursive: true });
 
+// A map without any tiles is about 8 KB, the smallest real screenshot about 150 KB.
+const MIN_FILE_SIZE = 40 * 1024;
+
 (async () => {
 	const width = 1024;
 	const height = 768;
 
 	console.log('start server');
 	const server = await npm_run_preview();
+	// Also stops the server when a screenshot fails.
+	process.on('exit', () => server.kill());
 
 	const sites = [
 		{ name: 'basic-map' },
@@ -48,8 +53,12 @@ mkdirSync(path, { recursive: true });
 			console.log(`screenshot: ${name} - ${suffix}`);
 
 			console.log(`  - loading`);
-			await page.goto('http://localhost:4173/' + name + (hash ?? ''), { waitUntil: 'networkidle' });
-			await wait(3);
+			// The demo pages log "map_ready" once the map has loaded and drawn all tiles.
+			await Promise.all([
+				page.waitForEvent('console', { predicate: (msg) => msg.text() === 'map_ready', timeout: 60_000 }),
+				page.goto('http://localhost:4173/' + name + (hash ?? ''), { waitUntil: 'networkidle' })
+			]);
+			await wait(1);
 
 			console.log(`  - capturing`);
 			const l = page.locator('.wrapper');
@@ -75,6 +84,9 @@ mkdirSync(path, { recursive: true });
 
 			const filename = resolve(path, `${name}-${suffix}.png`);
 			const buffer = await page.screenshot({ path: filename, clip });
+			if (buffer.length < MIN_FILE_SIZE) {
+				throw Error(`${name}-${suffix}.png is only ${buffer.length} bytes, the map is probably blank`);
+			}
 
 			console.log(`  - saved in ${Math.round(buffer.length / 1024)} KB`);
 		}
