@@ -23,7 +23,7 @@ jobs:
       contents: read
     with:
       # The same Node.js as ci.yml and pages.yml, so the release tests what CI tested.
-      node-version: '22'
+      node-version: '26'
 
   # npm only accepts trusted publishing from the workflow file configured on npmjs.com,
   # so this job lives here and not in the reusable workflow.
