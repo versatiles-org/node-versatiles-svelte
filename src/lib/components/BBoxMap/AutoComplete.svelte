@@ -122,7 +122,7 @@
 		aria-autocomplete="list"
 		aria-controls="autocomplete-results"
 	/>
-	<div class="autocomplete-results" class:hide-results={!isOpen} id="autocomplete-results" role="listbox">
+	<div class={['autocomplete-results', { 'hide-results': !isOpen }]} id="autocomplete-results" role="listbox">
 		{#each results as result, i (result.key)}
 			<button
 				onclick={() => close(i)}
