@@ -14,7 +14,7 @@ export const DragPointMap = new Map<DragPoint, { cursor: string, flipH: DragPoin
 	['w', { cursor: 'ew-resize', flipH: 'e', flipV: 'w' }],
 	['nw', { cursor: 'nwse-resize', flipH: 'ne', flipV: 'sw' }],
 	[false, { cursor: '', flipH: false, flipV: false }],
-])
+]);
 
 export type BBox = [number, number, number, number];
 const worldBBox: BBox = [-180, -85, 180, 85];
